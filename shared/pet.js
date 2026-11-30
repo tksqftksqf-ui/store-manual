@@ -231,10 +231,17 @@
   '@keyframes sp-rattle{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}',
   '@keyframes sp-stickout{0%{opacity:0;transform:translateY(20px)}15%{opacity:1}60%{opacity:1;transform:translateY(-60px) rotate(8deg)}100%{opacity:0;transform:translateY(-95px) rotate(14deg) scale(1.25)}}',
   '@keyframes sp-flip{from{opacity:0;transform:scale(.7) rotateX(60deg)}to{opacity:1;transform:none}}',
+  '.sp-slot{display:flex;justify-content:flex-end;align-items:flex-end;margin:0 0 12px}',
+  '.sp-slot.on{padding-top:34px}',
+  '.sp-slot .sp-pet{position:relative;touch-action:manipulation;cursor:pointer}',
+  '.sp-slot .sp-tab{position:static;right:auto;bottom:auto}',
   'body.sp-pad{padding-bottom:104px}'
   ].join('\n');
   var st = el('style'); st.textContent = css; document.head.appendChild(st);
-  document.body.classList.add('sp-pad');            // 讓最底下的卡片不會被寵物蓋住
+  /* 手機版：寵物放在「⚙️ 自訂卡片」那一列的下方、卡片上方，跟著頁面捲動（不固定在畫面上、不能拖曳）；電腦版維持固定在右下角 */
+  var ccBar = document.querySelector('.cc-bar');
+  var inline = !!(ccBar && window.matchMedia && matchMedia('(max-width:700px)').matches);
+  if(!inline) document.body.classList.add('sp-pad');            // 讓最底下的卡片不會被寵物蓋住
 
   /* ---------- DOM ---------- */
   var HEART = '<svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
@@ -281,23 +288,28 @@
   function updateMenuHead(){ if(armed) mavImg.src = ch().img; mname.textContent = ch().name; }
   updateMenuHead();
   var tab = el('button','sp-tab','🐾'); tab.type = 'button'; tab.setAttribute('aria-label','叫出螢幕寵物');
-  document.body.appendChild(pet); document.body.appendChild(menu); document.body.appendChild(tab);
+  document.body.appendChild(menu);
+  if(inline){ var slot = el('div','sp-slot'); slot.appendChild(pet); slot.appendChild(tab); ccBar.parentNode.insertBefore(slot, ccBar.nextSibling); }
+  else { document.body.appendChild(pet); document.body.appendChild(tab); }
 
   /* ---------- 位置（記在瀏覽器，存比例，視窗大小改變也不會跑出畫面） ---------- */
   function size(){ return pet.offsetWidth || 84; }
   function place(x,y){
+    if(inline) return {x:x, y:y};
     var s = size();
     x = clamp(x, 6, Math.max(6, innerWidth - s - 6));
     y = clamp(y, 6, Math.max(6, innerHeight - s - 6));
     pet.style.left = x+'px'; pet.style.top = y+'px';
     return {x:x, y:y};
   }
-  function curPos(){ return {x:pet.offsetLeft, y:pet.offsetTop}; }
+  function curPos(){ var r = pet.getBoundingClientRect(); return {x:r.left, y:r.top}; }   // 畫面座標（固定與跟著捲動兩種模式都適用）
   function savePos(){
+    if(inline) return;
     var p = curPos(), s = size();
     set(K.pos, JSON.stringify({fx:p.x/Math.max(1,innerWidth-s), fy:p.y/Math.max(1,innerHeight-s)}));
   }
   function loadPos(){
+    if(inline) return;
     var s = size(), v = null;
     try{ v = JSON.parse(get(K.pos)); }catch(e){}
     if(v && typeof v.fx === 'number') place(v.fx*(innerWidth-s), v.fy*(innerHeight-s));
@@ -450,6 +462,10 @@
     if(moved >= 6){ savePos(); return; }
     if(!wasOpen) openMenu();
   }
+  if(inline){                                            // 跟著捲動：手指滑過寵物是在捲頁面，不當成點擊；捲動時選單跟著收起
+    pet.addEventListener('pointercancel', function(){ dragging = false; pet.classList.remove('drag'); });
+    window.addEventListener('scroll', function(){ if(menuOpen) closeMenu(); }, {passive:true});
+  }
   pet.addEventListener('pointerup', endPointer);
   pet.addEventListener('pointercancel', endPointer);
   window.addEventListener('resize', function(){ loadPos(); if(menuOpen) openMenu(); });
@@ -460,8 +476,8 @@
   function getHid(){ try{ return sessionStorage.getItem(K.hidden); }catch(e){ return null; } }
   function setHid(v){ try{ sessionStorage.setItem(K.hidden, v); }catch(e){} }
   try{ localStorage.removeItem(K.hidden); }catch(e){}                  // 清掉舊版存在 localStorage 的收起狀態
-  function hide(){ closeMenu(); stopRub(); pet.style.display = 'none'; tab.style.display = 'block'; setHid('1'); }
-  function show(){ pet.style.display = ''; tab.style.display = 'none'; setHid('0'); arm(); loadPos(); if(!introDone) intro(); }
+  function hide(){ if(inline) slot.classList.remove('on'); closeMenu(); stopRub(); pet.style.display = 'none'; tab.style.display = 'block'; setHid('1'); }
+  function show(){ if(inline) slot.classList.add('on'); pet.style.display = ''; tab.style.display = 'none'; setHid('0'); arm(); loadPos(); if(!introDone) intro(); }
   tab.addEventListener('click', show);
   menu.addEventListener('click', function(e){
     var b = e.target.closest('.sp-btn'); if(!b) return;
@@ -894,5 +910,5 @@
   /* 手機預設收起（點 🐾 才展開、圖片也不載入，讓首頁更快）；電腦預設展開。同一次瀏覽內以使用者最後的選擇為準 */
   var startHidden = isPhone ? getHid() !== '0' : getHid() === '1';
   if(startHidden){ pet.style.display = 'none'; tab.style.display = 'block'; }
-  else { arm(); loadPos(); intro(); }
+  else { if(inline) slot.classList.add('on'); arm(); loadPos(); intro(); }
 })();
