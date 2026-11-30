@@ -231,10 +231,9 @@
   '@keyframes sp-rattle{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}',
   '@keyframes sp-stickout{0%{opacity:0;transform:translateY(20px)}15%{opacity:1}60%{opacity:1;transform:translateY(-60px) rotate(8deg)}100%{opacity:0;transform:translateY(-95px) rotate(14deg) scale(1.25)}}',
   '@keyframes sp-flip{from{opacity:0;transform:scale(.7) rotateX(60deg)}to{opacity:1;transform:none}}',
-  '.sp-slot{display:flex;justify-content:flex-end;align-items:flex-end;margin:0 0 12px}',
-  '.sp-slot.on{padding-top:34px}',
+  '.sp-slot{display:flex;justify-content:flex-end;align-items:flex-end;margin:0 0 12px;padding-top:34px;min-height:var(--sp-size,84px);box-sizing:content-box}',
   '.sp-slot .sp-pet{position:relative;touch-action:manipulation;cursor:pointer}',
-  '.sp-slot .sp-tab{position:static;right:auto;bottom:auto}',
+  '.sp-slot .sp-tab{position:static;right:auto;bottom:auto;margin:0 calc((var(--sp-size,84px) - 40px) / 2)}'   /* 🐾 與展開後的寵物同一個位置（中心對齊） */,
   'body.sp-pad{padding-bottom:104px}'
   ].join('\n');
   var st = el('style'); st.textContent = css; document.head.appendChild(st);
@@ -476,8 +475,8 @@
   function getHid(){ try{ return sessionStorage.getItem(K.hidden); }catch(e){ return null; } }
   function setHid(v){ try{ sessionStorage.setItem(K.hidden, v); }catch(e){} }
   try{ localStorage.removeItem(K.hidden); }catch(e){}                  // 清掉舊版存在 localStorage 的收起狀態
-  function hide(){ if(inline) slot.classList.remove('on'); closeMenu(); stopRub(); pet.style.display = 'none'; tab.style.display = 'block'; setHid('1'); }
-  function show(){ if(inline) slot.classList.add('on'); pet.style.display = ''; tab.style.display = 'none'; setHid('0'); arm(); loadPos(); if(!introDone) intro(); }
+  function hide(){ closeMenu(); stopRub(); pet.style.display = 'none'; tab.style.display = 'block'; setHid('1'); }
+  function show(){ pet.style.display = ''; tab.style.display = 'none'; setHid('0'); arm(); loadPos(); if(!introDone) intro(); }
   tab.addEventListener('click', show);
   menu.addEventListener('click', function(e){
     var b = e.target.closest('.sp-btn'); if(!b) return;
@@ -910,5 +909,5 @@
   /* 手機預設收起（點 🐾 才展開、圖片也不載入，讓首頁更快）；電腦預設展開。同一次瀏覽內以使用者最後的選擇為準 */
   var startHidden = isPhone ? getHid() !== '0' : getHid() === '1';
   if(startHidden){ pet.style.display = 'none'; tab.style.display = 'block'; }
-  else { if(inline) slot.classList.add('on'); arm(); loadPos(); intro(); }
+  else { arm(); loadPos(); intro(); }
 })();
