@@ -14,9 +14,12 @@
       poses:{joy:BASE+'pet/cat2_joy.webp', sleep:BASE+'pet/cat2_sleep.webp', pet:BASE+'pet/cat2_pet.webp', sad:BASE+'pet/cat2_sad.webp'}},
     {id:'jing', name:'驚驚',   img:BASE+'pet/jing.webp', tail:' 喵？',
       poses:{joy:BASE+'pet/jing_joy.webp', sleep:BASE+'pet/jing_sleep.webp', pet:BASE+'pet/jing_pet.webp', sad:BASE+'pet/jing_sad.webp'}},
-    {id:'hua',  name:'花花',   img:BASE+'pet/hua.webp',  tail:' 喵～'},
-    {id:'boy',  name:'小男生', img:BASE+'pet/boy.webp',  tail:''},
-    {id:'girl', name:'小女生', img:BASE+'pet/girl.webp', tail:'～'}
+    {id:'hua',  name:'花花',   img:BASE+'pet/hua.webp',  tail:' 喵～',
+      poses:{joy:BASE+'pet/hua_joy.webp', sleep:BASE+'pet/hua_sleep.webp', pet:BASE+'pet/hua_pet.webp', sad:BASE+'pet/hua_sad.webp'}},
+    {id:'boy',  name:'小男生', img:BASE+'pet/boy.webp',  tail:'',
+      poses:{joy:BASE+'pet/boy_joy.webp', sleep:BASE+'pet/boy_sleep.webp', pet:BASE+'pet/boy_pet.webp', sad:BASE+'pet/boy_sad.webp'}},
+    {id:'girl', name:'小女生', img:BASE+'pet/girl.webp', tail:'～',
+      poses:{joy:BASE+'pet/girl_joy.webp', sleep:BASE+'pet/girl_sleep.webp', pet:BASE+'pet/girl_pet.webp', sad:BASE+'pet/girl_sad.webp'}}
   ];
   var K = {char:'toolbox-pet-char', mood:'toolbox-pet-mood', last:'toolbox-pet-last', pos:'toolbox-pet-pos', hidden:'toolbox-pet-hidden', seen:'toolbox-pet-seen', best:'toolbox-pet-best'};
 
