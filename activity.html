@@ -34,11 +34,12 @@ let activityQuery = '';
 let activityCat = 'all';
 let activityPeriod = 'A';
 
-const ACTIVITY_VERSION = '1117-1206操盤';
+const ACTIVITY_VERSION = '1117-1206操盤+1204-1206教育價活動';
 document.getElementById('activity-updated').textContent = '活動版本：' + ACTIVITY_VERSION;
 
 const ACTIVITY_PERIODS = [
   {key:'A', label:'1117-1206 操盤', range:'2026/11/17–12/06'},
+  {key:'B', label:'1204-1206 教育價', range:'2026/12/04–12/06'},
 ];
 
 const ACTIVITY_ITEMS = [
@@ -89,6 +90,32 @@ const ACTIVITY_ITEMS = [
   {period:'A', cat:'配件', series:'AirTag 2', type:'現折', discount:99, pct:null, giftAmt:null, gift:null, desc:'現折99起（2-1件裝99／2-4件裝339）', note:null},
   {period:'A', cat:'配件', series:'Apple TV 4K', type:'現折', discount:690, pct:null, giftAmt:null, gift:null, desc:'現折690起', note:'已停產'},
   {period:'A', cat:'配件', series:'HomePod', type:'現折', discount:549, pct:null, giftAmt:null, gift:null, desc:'現折549', note:null},
+  // ══ 1204-1206 教育價活動（period B，併行加碼）══
+  {period:'B', cat:'Mac', series:'MacBook Neo 13', type:'現折', discount:1912, pct:null, giftAmt:null, gift:null, desc:'現折1912起', note:null},
+  {period:'B', cat:'Mac', series:'MacBook Air 13 M5', type:'現折', discount:1716, pct:null, giftAmt:null, gift:null, desc:'現折1716起', note:null},
+  {period:'B', cat:'Mac', series:'MacBook Air 15 M5', type:'現折', discount:3493, pct:null, giftAmt:null, gift:null, desc:'現折3493起', note:null},
+  {period:'B', cat:'Mac', series:'MacBook Pro 14 M6', type:'現折', discount:2596, pct:null, giftAmt:null, gift:null, desc:'現折2596起', note:null},
+  {period:'B', cat:'Mac', series:'MacBook Pro 14 M5', type:'現折', discount:3095, pct:null, giftAmt:null, gift:null, desc:'現折3095起', note:'現有庫存售完為止'},
+  {period:'B', cat:'Mac', series:'MacBook Pro 14 M5 Pro', type:'現折', discount:6792, pct:null, giftAmt:null, gift:null, desc:'現折6792起', note:null},
+  {period:'B', cat:'Mac', series:'MacBook Pro 16 M5 Pro', type:'現折', discount:7992, pct:null, giftAmt:null, gift:null, desc:'現折7992起', note:null},
+  {period:'B', cat:'Mac', series:'MacBook Pro PROLED XDR', type:'現折', discount:2937, pct:null, giftAmt:null, gift:null, desc:'現折2937起', note:null},
+  {period:'B', cat:'Mac', series:'Mac mini M6', type:'現折', discount:2392, pct:null, giftAmt:null, gift:null, desc:'現折2392起', note:null},
+  {period:'B', cat:'Mac', series:'Mac mini M4', type:'現折', discount:4000, pct:null, giftAmt:null, gift:null, desc:'現折4000起', note:'現有庫存售完為止'},
+  {period:'B', cat:'Mac', series:'iMac M6', type:'現折', discount:2495, pct:null, giftAmt:null, gift:null, desc:'現折2495起', note:null},
+  {period:'B', cat:'Mac', series:'iMac M4', type:'現折', discount:3000, pct:null, giftAmt:null, gift:null, desc:'現折3000起', note:'現有庫存售完為止'},
+  {period:'B', cat:'Mac', series:'Mac Studio', type:'現折', discount:4245, pct:null, giftAmt:null, gift:null, desc:'現折4245起', note:null},
+  {period:'B', cat:'Mac', series:'Studio Display', type:'現折', discount:4232, pct:null, giftAmt:null, gift:null, desc:'現折4232起', note:null},
+  {period:'B', cat:'iPad', series:'iPad mini 8th', type:'現折', discount:687, pct:null, giftAmt:null, gift:null, desc:'現折687起', note:null},
+  {period:'B', cat:'iPad', series:'iPad 11吋', type:'現折', discount:1191, pct:null, giftAmt:null, gift:null, desc:'現折1191起', note:null},
+  {period:'B', cat:'iPad', series:'iPad Air 11吋 M4', type:'現折', discount:2241, pct:null, giftAmt:null, gift:null, desc:'現折2241起', note:null},
+  {period:'B', cat:'iPad', series:'iPad Air 13吋 M4', type:'現折', discount:2871, pct:null, giftAmt:null, gift:null, desc:'現折2871起', note:null},
+  {period:'B', cat:'iPad', series:'iPad Pro 11吋 M5', type:'現折', discount:3591, pct:null, giftAmt:null, gift:null, desc:'現折3591起', note:null},
+  {period:'B', cat:'iPad', series:'iPad Pro 13吋 M5', type:'現折', discount:4581, pct:null, giftAmt:null, gift:null, desc:'現折4581起', note:null},
+  {period:'B', cat:'Apple Watch', series:'Apple Watch S12', type:'現折', discount:834, pct:null, giftAmt:null, gift:null, desc:'現折834起', note:null},
+  {period:'B', cat:'Apple Watch', series:'Apple Watch S11', type:'現折', discount:1000, pct:null, giftAmt:null, gift:null, desc:'現折1000起', note:'現有庫存售完為止'},
+  {period:'B', cat:'Apple Watch', series:'Apple Watch Ultra 4', type:'現折', discount:1674, pct:null, giftAmt:null, gift:null, desc:'現折1674起', note:null},
+  {period:'B', cat:'Apple Watch', series:'Apple Watch Ultra 3', type:'現折', discount:2000, pct:null, giftAmt:null, gift:null, desc:'現折2000起', note:'現有庫存售完為止'},
+  {period:'B', cat:'Apple Watch', series:'Apple Watch SE 3', type:'現折', discount:395, pct:null, giftAmt:null, gift:null, desc:'現折395起', note:null},
 ];
 function updateActivityResults(){
   const q = activityQuery.toLowerCase();
