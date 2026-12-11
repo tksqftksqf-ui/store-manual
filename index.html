@@ -252,7 +252,10 @@ document.getElementById('today-date').textContent =
   apply();
 })();
 // ── 卡片「最後更新」日期＋「新更新」標記：讀 updates.json（由 GitHub Action 自動產生）；讀不到就沿用卡片上寫的日期 ──
+// 抓不到日期的外部卡片（Cloudflare）在這裡手動寫日期；updates.json 有值時以它為準。「新更新」標記 NEW_DAYS 天後自動消失
+var MANUAL_UPDATES={'https://edu-form.daisy0214yeh.workers.dev':'2026-12-11'};
 fetch('updates.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).then(function(u){
+  for(var k in MANUAL_UPDATES){if(!u[k])u[k]=MANUAL_UPDATES[k]}
   var NEW_DAYS=3,now=new Date();now.setHours(0,0,0,0);
   document.querySelectorAll('.entry-card').forEach(function(c){
     var d=u[c.getAttribute('href')];if(!d)return;
