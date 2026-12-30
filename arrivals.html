@@ -25,7 +25,7 @@
 <div class="main" id="mc"></div>
 
 <script src="shared/products.js?v=20261107v2-1209"></script>
-<script src="shared/arrivals-data.js?v=20261209v1"></script>
+<script src="shared/arrivals-data.js?v=20261230v1"></script>
 <script>
 let arrivalQuery = '';
 let arrivalCat = 'all';
@@ -228,7 +228,7 @@ function updateArrivalResults(){
     if(groupName !== prevGroup){
       prevGroup = groupName;
       rows += `<tr class="search-group-row" style="background:#eef1f5;border-top:2px solid #c8d4e0;border-bottom:1px solid #c8d4e0">
-        <td colspan="5" style="padding:8px 14px;font-size:13px;font-weight:700">
+        <td colspan="${2 + ARRIVAL_WEEKS.length}" style="padding:8px 14px;font-size:13px;font-weight:700">
           <span class="badge ${catCls(a.cat)}" style="margin-right:8px">${a.cat}</span>${groupName}
         </td>
       </tr>`;
@@ -237,9 +237,7 @@ function updateArrivalResults(){
     rows += `<tr class="search-row" style="border-bottom:1px solid var(--border);${isFocus?'background:var(--green-bg)':''}" onmouseover="this.style.background='var(--blue-bg)'" onmouseout="this.style.background='${isFocus?'var(--green-bg)':''}'">
       <td data-label="貨號" style="padding:10px 8px;font-family:ui-monospace,monospace;font-weight:700;color:var(--blue);font-size:16px;white-space:nowrap">${a.pid}</td>
       <td data-label="顏色 / 規格" style="padding:10px 8px;color:var(--gray);font-size:13px;white-space:nowrap">${detail}</td>
-      ${qtyCell(a.qty[0], ARRIVAL_WEEKS[0])}
-      ${qtyCell(a.qty[1], ARRIVAL_WEEKS[1])}
-      ${qtyCell(a.qty[2], ARRIVAL_WEEKS[2])}
+      ${ARRIVAL_WEEKS.map((w,i) => qtyCell(a.qty[i], w)).join('')}
     </tr>`;
   }
 
@@ -252,9 +250,7 @@ function updateArrivalResults(){
           <tr style="background:var(--light);border-bottom:1px solid var(--border)">
             <th style="padding:10px 8px;text-align:left;font-weight:700;font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap">貨號</th>
             <th style="padding:10px 8px;text-align:left;font-weight:700;font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:.4px">顏色 / 規格</th>
-            <th style="padding:10px 14px;text-align:center;font-weight:700;font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap">${ARRIVAL_WEEKS[0]}</th>
-            <th style="padding:10px 14px;text-align:center;font-weight:700;font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap">${ARRIVAL_WEEKS[1]}</th>
-            <th style="padding:10px 14px;text-align:center;font-weight:700;font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap">${ARRIVAL_WEEKS[2]}</th>
+            ${ARRIVAL_WEEKS.map(w => `<th style="padding:10px 14px;text-align:center;font-weight:700;font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap">${w}</th>`).join('')}
           </tr>
         </thead>
         <tbody>${rows}</tbody>
